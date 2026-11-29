@@ -7,13 +7,32 @@ from __future__ import annotations
 from typing import Any
 
 from app.seed import SEED_ROWS
+from app.seed_group import GROUP_SEED
+
+
+def _merged_seed() -> dict[str, list[dict[str, Any]]]:
+    """通用样例数据 + 初赛分组场景数据，按模块合并，id 不重复。"""
+    merged: dict[str, list[dict[str, Any]]] = {
+        name: [dict(row) for row in rows] for name, rows in SEED_ROWS.items()
+    }
+    for name, rows in GROUP_SEED.items():
+        table = merged.setdefault(name, [])
+        used_ids = {int(row.get("id", 0)) for row in table}
+        for row in rows:
+            if int(row.get("id", 0)) in used_ids:
+                raise ValueError(f"示例数据 {name}#{row.get('id')} 的 id 重复")
+            used_ids.add(int(row.get("id", 0)))
+            table.append(dict(row))
+    return merged
 
 
 class Store:
     def __init__(self) -> None:
-        self._tables: dict[str, list[dict[str, Any]]] = {
-            name: [dict(row) for row in rows] for name, rows in SEED_ROWS.items()
-        }
+        self._tables: dict[str, list[dict[str, Any]]] = _merged_seed()
+
+    def reset(self) -> None:
+        """把内存数据恢复到示例数据初始状态（测试和本地演示用）。"""
+        self._tables = _merged_seed()
 
     def module_names(self) -> list[str]:
         return sorted(self._tables)

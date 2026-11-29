@@ -18,6 +18,8 @@ export type ModuleMeta = {
   actions: string[]
   actionTargets: Record<string, string>
   metrics: string[]
+  /** 由后端根据业务规则回填的字段，列表展示但不要求登记时填写。 */
+  computedFields?: string[]
 }
 
 export type PageResult = {

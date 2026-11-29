@@ -325,7 +325,7 @@ def recalculate_ranking_for_schedule(schedule_name: str, logs: list[str]) -> Non
 def cross_module_snapshot() -> dict[str, Any]:
     """返回所有跨模块联动的当前状态概览。"""
     modules = [
-        "schedule", "score", "ranking", "protest", "venue",
+        "schedule", "group", "score", "ranking", "protest", "venue",
         "doping", "team_checkin", "team",
     ]
 

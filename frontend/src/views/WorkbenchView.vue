@@ -181,7 +181,12 @@ async function exportRows() {
 }
 
 function openCreate() {
-  createValues.value = Object.fromEntries(meta.fields.map((field) => [field, '']))
+  // 只登记需要人工填写的字段；资格、分组依据等由后端按规则回填。
+  createValues.value = Object.fromEntries(
+    meta.fields
+      .filter((field) => !(meta.computedFields ?? []).includes(field))
+      .map((field) => [field, '']),
+  )
   errorMessage.value = ''
   showCreate.value = true
 }

@@ -4,6 +4,7 @@ from __future__ import annotations
 from app.services.base import BaseModuleService
 from app.services.event import EventService
 from app.services.team import TeamService
+from app.services.group import GroupService
 from app.services.schedule import ScheduleService
 from app.services.score import ScoreService
 from app.services.ranking import RankingService
@@ -26,6 +27,7 @@ from app.services.certificate import CertificateService
 SERVICES: dict[str, BaseModuleService] = {
     "event": EventService(),
     "team": TeamService(),
+    "group": GroupService(),
     "schedule": ScheduleService(),
     "score": ScoreService(),
     "ranking": RankingService(),
